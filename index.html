@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中转页</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+    img { max-width: 80%; height: auto; margin-bottom: 20px; }
+    a { color: #0070f3; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<script>
+  // ← 只需改这里的链接
+  const targetLink = "https://你的目标链接.com";
+  const qrImage = "https://你的二维码图片地址.png";
+  const delaySeconds = 5; // 自动跳转等待秒数
+
+  // 创建二维码图片
+  const img = document.createElement("img");
+  img.src = qrImage;
+  img.alt = "扫码跳转";
+  document.body.appendChild(img);
+
+  // 创建提示文字和手动点击链接
+  const p = document.createElement("p");
+  p.innerHTML = `如果没有自动跳转，请点击 <a href="${targetLink}">这里</a>。`;
+  document.body.appendChild(p);
+
+  // 自动跳转
+  setTimeout(() => { window.location.href = targetLink; }, delaySeconds * 1000);
+</script>
+
+</body>
+</html>
